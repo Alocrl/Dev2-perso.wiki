@@ -24,7 +24,7 @@ Cette application permet d'analyser les paquets qui sont envoyés sur le réseau
 ## **Situation 1**
 
 ### **Collecte des symptômes:** 
-Après avoir lancé la simulation et activé les services DHCP et DNS, nous procédons à un test de connectivité Internet avec le client1. Pour cela, nous utilisons la commande ping avec l'adresse IP 8.8.8.8. Une fois cette étape réussie, nous entreprenons un second test de connectivité en utilisant la commande ping avec une URL (www.google.com), ce qui oblige le client à passer par le serveur DNS pour vérifier son bon fonctionnement. Malheureusement, ce dernier test échoue, indiquant un problème lié au DNS.
+Après avoir lancé la simulation et activé les services DHCP et DNS, je procède à un test de connectivité Internet avec le client1. Pour cela, j'utilise la commande ping avec l'adresse IP 8.8.8.8. Une fois cette étape réussie, j'entreprends un second test de connectivité en utilisant la commande ping avec une URL (www.google.com), ce qui oblige le client à passer par le serveur DNS pour vérifier son bon fonctionnement. Malheureusement, ce dernier test échoue, indiquant un problème lié au DNS.
 
 ![ping 8888](https://github.com/Alocrl/Dev2-perso/assets/146443967/fa171e59-2bc1-4160-b7ac-1d141f41a70a)
 
@@ -32,7 +32,7 @@ Après avoir lancé la simulation et activé les services DHCP et DNS, nous proc
 
 
 
-Afin de déterminer à quel serveur DNS le client1 est connecté, nous examinons le fichier /etc/resolv.conf. Une observation attentive révèle qu'aucun serveur DNS n'a été attribué, suggérant que le serveur DHCP n'a pas fourni cette information.
+Afin de déterminer à quel serveur DNS le client1 est connecté, j'examine le fichier /etc/resolv.conf. Une observation attentive révèle qu'aucun serveur DNS n'a été attribué, suggérant que le serveur DHCP n'a pas fourni cette information.
 
 ### **Description du problème:**
 Dans le but d'analyser le problème relatif au DNS, une approche consiste à recourir à Wireshark afin de vérifier si le serveur DHCP transmet toutes les informations réseau nécessaires lorsqu'un client sollicite une adresse IP, notamment l'adresse IP du serveur DNS. Pour ce faire, il est impératif de lancer une capture du réseau à l'aide de Wireshark et de renouveler la demande d'adresse IP auprès du serveur DHCP en utilisant la commande dhclient -r ensuite dhclient. Suite à cette démarche, l'analyse des données capturées avec Wireshark révèle de manière manifeste que le serveur DHCP ne transmet aucune information relative au DNS.
@@ -50,12 +50,11 @@ Pour résoudre ce problème où le serveur DHCP ne transmet pas l'IP du serveur 
 
 ### **Collecte des symptômes:** 
 
-Après le démarrage de la simulation et des services DHCP, DNS, et SOA, j'ai procédé à un test rapide avec le client-1 pour confirmer sa connexion à Internet et vérifier le bon fonctionnement du serveur DNS en utilisant la commande ping avec l'adresse IP www.google.com. Par la suite, le client a signalé une difficulté d'accès au site intranet de l'entreprise. Afin de vérifier cette situation, j'ai effectué un ping vers le site www.formation.lab, et il semble qu'il y ait effectivement un problème de résolution pour cette URL spécifique.
+Après le démarrage de la simulation et des services DHCP, DNS, et SOA, j'ai procédé à un test rapide avec le client1 pour confirmer sa connexion à Internet et vérifier le bon fonctionnement du serveur DNS en utilisant la commande ping avec l'adresse IP www.google.com. Par la suite, le client a signalé une difficulté d'accès au site intranet de l'entreprise. Afin de vérifier cette situation, j'ai effectué un ping vers le site www.formation.lab, et il semble qu'il y ait effectivement un problème de résolution pour cette URL spécifique.
 
 ![image](https://github.com/Alocrl/Dev2-perso/assets/146443967/bea98d74-e596-42fa-a5bf-69b5f581f661)
 
-Pour examiner plus en détail les réponses du DNS, j'ai lancé une capture Wireshark sur le réseau et renouvelé le ping pour analyser les réponses du DNS. Suite à cette opération, il est devenu évident que le DNS ne renvoie pas du tout l'adresse IP du serveur contenant l'intranet, mais plutôt quelque chose de complètement différent.
-
+Afin d'approfondir l'analyse des réponses DNS, j'ai initié une capture Wireshark sur le réseau et répété le ping pour scruter les réponses du DNS. Cette démarche a clairement révélé que le DNS ne renvoyait pas l'adresse IP du serveur hébergeant l'intranet, mais plutôt une information totalement différente.
 ![image](https://github.com/Alocrl/Dev2-perso/assets/146443967/75d6ced2-9804-49ee-892a-ad808c8912f5)
 
 On peut aussi le voir avec la commande nslookup www.formation.lab que le serveru DNS ne répond pas avec l’adresse IP du server www de l’intranet.
@@ -63,20 +62,20 @@ On peut aussi le voir avec la commande nslookup www.formation.lab que le serveru
 ![image](https://github.com/Alocrl/Dev2-perso/assets/146443967/b2030e0c-c730-4a8a-8eb5-ee731b6f1c73)
 
 ### **Description du problème:**
-Nous pouvons constater ici que le DNS ne nous répond pas du tout avec la bonne adresse IP, comme s'il n'avait pas été configuré pour la zone formation.lab. Une zone qui devrait renvoyer la requête vers le SOA qui dira quel adresse IP répondre.
+Il est évident dans cette observation que le DNS ne fournit pas l'adresse IP correcte, donnant l'impression qu'il n'est pas configuré pour la zone formation.lab. En théorie, cette zone devrait aiguiller la requête vers le SOA, qui détermine quelle adresse IP doit être renvoyée en réponse. Cependant, le comportement actuel du DNS suggère qu'il peut y avoir une configuration incorrecte ou une absence de liaison adéquate entre le serveur DNS et la zone SOA pour la résolution de noms dans la zone formation.lab.
 
 ### **Proposition de solution:**
-Pour résoudre ce souci, on va devoir modifier la configuration du serveur DNS pour lui ajouter la zone formation.lab qui va rediriger la requête vers le serveur SOA, afin que celui-ci puisse bien traiter la demande et rendre la bonne adresse IP demandée. Le fichier à modifier est le etc/bind/named.conf, et nous devons y rajouter ce bout de code qui va indiquer que toute requête vers cette zone sera redirigée vers le SOA qui est en 192.168.0.2 : 
+Afin de remédier à ce problème, il est nécessaire de modifier la configuration du serveur DNS pour inclure la zone formation.lab. Cela permettra de diriger les requêtes vers le serveur SOA, assurant ainsi un traitement adéquat de la demande et la fourniture de la bonne adresse IP sollicitée. La modification doit être apportée dans le fichier etc/bind/named.conf, en ajoutant le code suivant qui spécifie que toute requête vers cette zone doit être redirigée vers le SOA, dont l'adresse est 192.168.0.2 :
 
 ![image](https://github.com/Alocrl/Dev2-perso/assets/146443967/ab292179-4263-47b2-aab2-215b3203ba6d)
 
-Une fois fait cela, on peut relancer le serveur DNS avec la commande named -g, pour ensuite refaire un ping avec le client vers l’intranet : 
+Une fois fait cela, on peut relancer le serveur DNS avec la commande named -g, pour ensuite refaire un ping avec le client vers l’intranet. On remarque alors que la connexion se passe bien et on peut le vérifier aussi avec la commande nslookup qui nous renvoie bien avec l'adresse IP du serveur www. 
 
 ![image](https://github.com/Alocrl/Dev2-perso/assets/146443967/f35a29b6-c2a3-47ee-a25e-fd1401c49ec7)
 
 ![image](https://github.com/Alocrl/Dev2-perso/assets/146443967/4deb7166-ac34-42d1-96ab-591e595e58f3)
 
-On peut donc réanalyser la requête avec Wireshrark, et on peut donc voir que le DNS répond bel et bien avec l’IP de sur serveur www de l’intranet. 
+Ainsi, nous pouvons réexaminer la requête à l'aide de Wireshark, ce qui nous permet de constater que le DNS répond correctement avec l'adresse IP du serveur www de l'intranet. Cette observation confirme que la modification apportée à la configuration du serveur DNS, notamment l'ajout de la zone formation.lab redirigeant les requêtes vers le serveur SOA, a réglé le problème.
 
 ![image](https://github.com/Alocrl/Dev2-perso/assets/146443967/9b7efb7f-13fd-48f2-a23e-de49d17ad4b8)
 
