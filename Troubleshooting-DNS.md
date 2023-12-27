@@ -1,4 +1,4 @@
-### **Outils utilisés:**
+### **Outils utilisés**:
 
 1. **Ifconfig:** La commande ifconfig affiche les informations sur les interfaces réseau de votre système, y compris les adresses IP, les adresses MAC, et d'autres paramètres. Cela peut être utile pour vérifier si l'interface réseau de votre machine a l'adresse IP correcte et si elle est en état de fonctionnement.
 
@@ -80,3 +80,26 @@ Ainsi, nous pouvons réexaminer la requête à l'aide de Wireshark, ce qui nous 
 ![image](https://github.com/Alocrl/Dev2-perso/assets/146443967/9b7efb7f-13fd-48f2-a23e-de49d17ad4b8)
 
 ## **Situation 3**
+
+### **Collecte des symptômes:** 
+Suite au démarrage de la simulation et à l'activation des services DHCP et DNS, lors de la tentative de mise en route du serveur SOA, il est apparu que la zone formation.lab n'a pas pu s'initialiser correctement. Ce constat suggère un problème potentiel lié à la configuration ou au fonctionnement du serveur SOA dans le contexte de la zone formation.lab.
+
+![image](https://github.com/Alocrl/Dev2-perso/assets/146443967/4e684494-0463-4e26-99ff-7ca7d575d501)
+
+### **Description du problème:**
+Suite à cela, j'ai examiné le fichier contenant la zone dans etc/bind/formation.lab. Après analyse, j'ai remarqué quelques petites erreurs. La première était l'abscence de point à la fin du domaine. Ce point est crucial pour indiquer à la zone que le domaine est terminé. La deuxième erreur était à la ligne @ IN MX 10 mail, il est important de préciser le nom complet du domaine donc, la ligne doit être modifiée par ceci: @ IN MX 10 mail.formation.lab..
+
+![image](https://github.com/Alocrl/Dev2-perso/assets/146443967/0ea36dc5-e8a5-455a-81b1-1c288a500355)
+
+### **Proposition de solution:**
+Lorsque l'on modifie ces derniers point dans le fichier, on peut relancer le SOA grâce à la commande named -g et on peut s'appercevoir qu'il démarre correctement.
+
+![image](https://github.com/Alocrl/Dev2-perso/assets/146443967/a818df95-ace3-4c9b-9b56-272785a5257b)
+
+
+On peut aussi vérifier grâce à la commande nslookup effectuée sur le client et grâce à un ping pour vérifier la connectivité.
+
+![image](https://github.com/Alocrl/Dev2-perso/assets/146443967/8df0b963-26ec-45ed-947e-6ac8ef804142)
+
+![image](https://github.com/Alocrl/Dev2-perso/assets/146443967/5b7c2332-59df-4af3-9698-9586127dd1c1)
+
