@@ -1,3 +1,8 @@
+Nom: CHARLIER
+Prénom: Aloïs
+Date: 27/12/2023
+Classe: 2TL2
+
 ### **Outils utilisés**:
 
 1. **Ifconfig:** La commande ifconfig affiche les informations sur les interfaces réseau de votre système, y compris les adresses IP, les adresses MAC, et d'autres paramètres. Cela peut être utile pour vérifier si l'interface réseau de votre machine a l'adresse IP correcte et si elle est en état de fonctionnement.
