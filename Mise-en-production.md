@@ -56,6 +56,6 @@ Comme mentionné précédemment avec le paramètre level=logging.DEBUG, nos logs
 
 * CRITICAL : Signale une erreur critique, suggérant que le programme lui-même pourrait être dans l'incapacité de continuer à fonctionner. Ce niveau est réservé aux situations extrêmement graves.
 
-Dans mon programme j'ai installer des logs à ma classe "Calculator", j'ai utiliser beaucoup de logs de debug pour signifier que le calcul s'est bien effectué et montre le résultat, les logs d'info indique si on est bien entré/sorti dela calculette et les logs d'erreur sont utiliser lorsqu'un calcul a généré une erreur.
+Dans mon programme j'ai installer des logs à ma classe "Calculator", j'ai utiliser beaucoup de logs debug pour signifier que le calcul s'est bien effectué et montre le résultat, les logs info indique si on est bien entré/sorti de la calculette et les logs error sont utiliser lorsqu'un calcul a généré une erreur.
 
  
