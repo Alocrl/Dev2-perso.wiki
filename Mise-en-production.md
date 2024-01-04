@@ -27,3 +27,35 @@ Lors de l'exécution de la commande `pyinstaller calculator_CLI.py`, plusieurs f
 * Deuxièmement, le dossier dist est généré pour stocker l'exécutable final qui a été créé. C'est dans ce répertoire que l'on trouvera le fichier exécutable autonome prêt à être distribué et exécuté sur différentes plateformes.
 
 * Troisièmement, un fichier portant le nom du fichier transformé en exécutable, suivi de l'extension .spec, est également créé. Ce fichier contient tous les paramètres et les configurations que pyinstaller a suivis pour générer l'exécutable. Il offre une visibilité sur les détails de la configuration utilisée lors du processus de conversion.
+
+## Les logs
+
+Afin de configurer des logs adéquats, nous pouvons utiliser le package logging.
+
+Le module logging est une bibliothèque intégrée de Python qui fournit des fonctionnalités de logging flexibles et puissantes. L'objectif principal de ce module est de permettre l'enregistrement d'informations pertinentes lors de l'exécution d'une application, ce qui peut être utile pour le débogage, la surveillance et l'analyse des performances.
+
+Pour configurer cela, j'ai employé la commande logging.basicConfig() en spécifiant plusieurs paramètres dans mon projet. Voici comment j'ai utilisé la commande : `logging.basicConfig(filename='calculator.log', encoding='utf-8', level=logging.DEBUG,
+                    format='%(asctime)s %(levelname)s : %(message)s', datefmt='%m/%d/%Y %I:%M:%S %p')`
+
+
+* filename='calculator.log' : Spécifie le chemin du fichier dans lequel les journaux seront enregistrés.
+* encoding='utf-8' : Définit l'encodage du fichier journal pour assurer une gestion appropriée des caractères spéciaux.
+* level=logging.DEBUG: Fixe le niveau de gravité des messages enregistrés dans les logs. Ici, j'ai choisi le niveau DEBUG, ce qui signifie que seuls les messages ayant un niveau DEBUG ou supérieur seront enregistrés.
+* format='%(asctime)s %(levelname)s : %(message)s': Ce paramètre détermine le format dans lequel les logs seront enregistrés. Dans mon cas, j'ai choisi d'inclure le timestamp (asctime), le niveau de gravité du message (levelname), et le message lui-même.
+* datefmt='%m/%d/%Y %I:%M:%S %p' : Ce paramètre spécifie le format de la date et de l'heure qui seront inclus dans les logs.
+
+Comme mentionné précédemment avec le paramètre level=logging.DEBUG, nos logs peuvent présenter divers niveaux de gravité. Il en existe cinq: debug, info, warning, error et critical. Chacun de ces niveaux offre des informations spécifiques, comme décrit ci-dessous :
+
+* DEBUG : Fournit des informations détaillées, généralement utiles uniquement lors du diagnostic d'un problème.
+
+* INFO : Confirme que tout fonctionne comme prévu, offrant des informations sur le bon déroulement du programme.
+
+* WARNING : Indique qu'une situation inattendue s'est produite ou signale la possibilité d'un problème dans un futur proche, comme par exemple un avertissement de "faible espace disque". Le logiciel continue de fonctionner normalement malgré cette indication.
+
+* ERROR : Révèle un problème plus sérieux, indiquant que le logiciel n'a pas pu accomplir une tâche prévue.
+
+* CRITICAL : Signale une erreur critique, suggérant que le programme lui-même pourrait être dans l'incapacité de continuer à fonctionner. Ce niveau est réservé aux situations extrêmement graves.
+
+Dans mon programme j'ai installer des logs à ma classe "Calculator", j'ai utiliser beaucoup de logs de debug pour signifier que le calcul s'est bien effectué et montre le résultat, les logs d'info indique si on est bien entré/sorti dela calculette et les logs d'erreur sont utiliser lorsqu'un calcul a généré une erreur.
+
+ 
