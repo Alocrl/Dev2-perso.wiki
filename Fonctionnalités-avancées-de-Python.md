@@ -10,13 +10,17 @@ Une approche plus sophistiquée dans l'utilisation des générateurs repose sur 
 
 Voici un exemple de code pour qui utilise yield pour créer des carrés parfait:
 
-`def generate_perfect_squares(start, limit):
-    for x in range(start, limit):
-        if int(x**0.5)**2 == x:
-            yield x
+`def generate_perfect_squares(start, limit):`
 
-for square in generate_perfect_squares(1, 20):
-    print(square)`
+    `for x in range(start, limit):`
+
+        `if int(x**0.5)**2 == x:`
+
+            `yield x`
+
+`for square in generate_perfect_squares(1, 20):`
+
+    `print(square)`
  
 
 ## Les lambdas
