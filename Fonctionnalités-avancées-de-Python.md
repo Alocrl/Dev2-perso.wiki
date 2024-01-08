@@ -10,19 +10,16 @@ Une approche plus sophistiquée dans l'utilisation des générateurs repose sur 
 
 Voici un exemple de code pour qui utilise yield pour créer des carrés parfait:
 
-`def generate_perfect_squares(start, limit):`
+``` python
+def generate_perfect_squares(start, limit):
+    for x in range(start, limit):
+        if int(x**0.5)**2 == x:
+            yield x
 
-    `for x in range(start, limit):`
-
-        `if int(x**0.5)**2 == x:`
-
-            `yield x`
-
-`for square in generate_perfect_squares(1, 20):`
-
-    `print(square)`
+for square in generate_perfect_squares(1, 20):
+    print(square)
+```
  
-
 ## Les lambdas
 
 ### Qu'est-ce qu'une lambda?
@@ -35,6 +32,8 @@ La syntaxe de base d'une lambda est la suivante : lambda arguments : expression.
 
 Voici un exemple d'utilisation d'une lambda avec map() pour doubler chaque élément d'une liste :
 
-`numbers = [1, 2, 3, 4, 5]`
-`doubled_numbers = list(map(lambda x: x * 2, numbers))`
-`print(doubled_numbers)`
+``` python
+numbers = [1, 2, 3, 4, 5]
+doubled_numbers = list(map(lambda x: x * 2, numbers))
+print(doubled_numbers)
+```
